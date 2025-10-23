@@ -38,13 +38,12 @@ class ExpenseManager {
         expenses = loadExpenses();
     }
 
-    // Add Expense
+   
     public void addExpense(String category, double amount, String date) {
         expenses.add(new Expense(category, amount, date));
         System.out.println("✅ Expense Added Successfully!");
     }
 
-    // Show All Expenses
     public void showAllExpenses() {
         if (expenses.isEmpty()) {
             System.out.println("⚠ No expenses recorded yet.");
@@ -56,7 +55,6 @@ class ExpenseManager {
         }
     }
 
-    // Show Expenses by Category
     public void showByCategory(String category) {
         boolean found = false;
         System.out.println("\n---- Expenses in " + category + " ----");
@@ -71,7 +69,6 @@ class ExpenseManager {
         }
     }
 
-    // Save Expenses using Serialization
     public void saveExpenses() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_NAME))) {
             oos.writeObject(expenses);
@@ -81,7 +78,6 @@ class ExpenseManager {
         }
     }
 
-    // Load Expenses
     @SuppressWarnings("unchecked")
     private List<Expense> loadExpenses() {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(FILE_NAME))) {
@@ -142,4 +138,5 @@ public class ExpenseTracker {
 
         sc.close();
     }
+
 }
